@@ -211,14 +211,23 @@ def render_markdown(edition_date: date, items: List[Item], errors: List[Dict[str
     return "\n".join(lines)
 
 
-def write_edition(root: Path, edition_date: date, items: List[Item], errors: List[Dict[str, str]]) -> tuple[Path, Path]:
+def write_edition(
+    root: Path,
+    edition_date: date,
+    items: List[Item],
+    errors: List[Dict[str, str]],
+    newsletter: Optional[str] = None,
+) -> tuple[Path, Path]:
     month_dir = Path(str(edition_date.year)) / f"{edition_date.month:02d}"
     edition_path = root / "editions" / month_dir / f"{edition_date.isoformat()}.md"
     data_path = root / "data" / month_dir / f"{edition_date.isoformat()}.sources.json"
     edition_path.parent.mkdir(parents=True, exist_ok=True)
     data_path.parent.mkdir(parents=True, exist_ok=True)
 
-    edition_path.write_text(render_markdown(edition_date, items, errors), encoding="utf-8")
+    edition_path.write_text(
+        newsletter if newsletter is not None else render_markdown(edition_date, items, errors),
+        encoding="utf-8",
+    )
     payload = {
         "edition_date": edition_date.isoformat(),
         "collected_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),

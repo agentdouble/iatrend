@@ -1,6 +1,7 @@
 import unittest
 from datetime import date
 
+from iatrend.narrative import build_input, response_text
 from iatrend.pipeline import Item, canonical_url, deduplicate, render_markdown
 
 
@@ -30,7 +31,23 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("[Example](https://example.com/tool)", rendered)
         self.assertIn("items_selected: 1", rendered)
 
+    def test_narrative_input_contains_source_url(self):
+        item = Item("Outil", "https://example.com/tool", "Example", "official", None, "Résumé", 8)
+        prompt = build_input(date(2026, 8, 30), [item])
+        self.assertIn("https://example.com/tool", prompt)
+        self.assertIn("pourquoi cela compte", prompt)
+
+    def test_extracts_responses_api_text(self):
+        payload = {
+            "output": [
+                {
+                    "type": "message",
+                    "content": [{"type": "output_text", "text": "# Newsletter"}],
+                }
+            ]
+        }
+        self.assertEqual(response_text(payload), "# Newsletter")
+
 
 if __name__ == "__main__":
     unittest.main()
-

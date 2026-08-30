@@ -47,9 +47,12 @@ jobs:
         if: steps.clock.outputs.run == 'true'
         env:
           PYTHONPATH: src
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          IATREND_MODEL: ${{ vars.IATREND_MODEL }}
         run: |
           edition_date="$(TZ=Europe/Paris date +%F)"
-          python -m iatrend.cli --date "$edition_date"
+          model="${IATREND_MODEL:-gpt-5.6-luna}"
+          python -m iatrend.cli --date "$edition_date" --narrative --model "$model"
 
       - name: Run tests
         if: steps.clock.outputs.run == 'true'
