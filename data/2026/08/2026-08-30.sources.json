@@ -1,11 +1,11 @@
 {
   "edition_date": "2026-08-30",
-  "collected_at": "2026-08-30T13:54:01+00:00",
+  "collected_at": "2026-08-30T13:56:15+00:00",
   "items": [
     {
       "title": "OpenContext – Persistent, project-local memory for AI coding agents via MCP",
       "url": "https://www.opencntx.dev",
-      "source": "Hacker News — AI coding",
+      "source": "Hacker News — agents",
       "source_kind": "community",
       "published_at": "2026-08-29T23:24:44+00:00",
       "summary": "Article URL: https://www.opencntx.dev/ Comments URL: https://news.ycombinator.com/item?id=49494219 Points: 4 # Comments: 0",
@@ -41,7 +41,7 @@
     {
       "title": "Show HN: Grith – syscall-level supervision for AI coding agents on Linux",
       "url": "https://github.com/grith-ai/grith",
-      "source": "Hacker News — AI coding",
+      "source": "Hacker News — agents",
       "source_kind": "community",
       "published_at": "2026-08-28T14:15:11+00:00",
       "summary": "Article URL: https://github.com/grith-ai/grith Comments URL: https://news.ycombinator.com/item?id=49478820 Points: 4 # Comments: 0",
@@ -50,7 +50,7 @@
     {
       "title": "Locus – A small, deterministic safety barrier for AI coding agents",
       "url": "https://github.com/ahmadshady747-create/LOCUS",
-      "source": "Hacker News — AI coding",
+      "source": "Hacker News — agents",
       "source_kind": "community",
       "published_at": "2026-08-28T13:10:54+00:00",
       "summary": "Article URL: https://github.com/ahmadshady747-create/LOCUS Comments URL: https://news.ycombinator.com/item?id=49477975 Points: 2 # Comments: 0",
@@ -104,7 +104,7 @@
     {
       "title": "Grith is live – security proxy for AI coding agents",
       "url": "https://grith.ai/blog/grith-is-live",
-      "source": "Hacker News — AI coding",
+      "source": "Hacker News — agents",
       "source_kind": "community",
       "published_at": "2026-08-28T14:47:56+00:00",
       "summary": "Article URL: https://grith.ai/blog/grith-is-live Comments URL: https://news.ycombinator.com/item?id=49479349 Points: 4 # Comments: 1",
