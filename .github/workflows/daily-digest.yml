@@ -66,6 +66,8 @@ jobs:
           branch="veille/$edition_date"
           git config user.name "iatrend-bot"
           git config user.email "iatrend-bot@users.noreply.github.com"
+          # Refresh the remote-tracking ref so --force-with-lease remains safe on reruns.
+          git fetch origin "$branch:refs/remotes/origin/$branch" || true
           git checkout -B "$branch"
           git add editions data
           if git diff --cached --quiet; then
