@@ -1,0 +1,4 @@
+interface:
+  display_name: "Veille IA Dev"
+  short_description: "Rédige une veille quotidienne IA pour développeurs"
+  default_prompt: "Utilise $veille-ia-dev pour produire la newsletter IA et développement du jour."
