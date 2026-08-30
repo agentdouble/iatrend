@@ -1,0 +1,82 @@
+name: Daily AI development watch
+
+on:
+  schedule:
+    # GitHub cron is UTC. The hourly trigger is filtered to 08:00 Europe/Paris.
+    - cron: "12 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decide whether to run
+        id: clock
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          hour="$(TZ=Europe/Paris date +%H)"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$hour" = "08" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.clock.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.clock.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        if: steps.clock.outputs.run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Generate edition
+        if: steps.clock.outputs.run == 'true'
+        env:
+          PYTHONPATH: src
+        run: |
+          edition_date="$(TZ=Europe/Paris date +%F)"
+          python -m iatrend.cli --date "$edition_date"
+
+      - name: Run tests
+        if: steps.clock.outputs.run == 'true'
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Create or update pull request
+        if: steps.clock.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          edition_date="$(TZ=Europe/Paris date +%F)"
+          branch="veille/$edition_date"
+          git config user.name "iatrend-bot"
+          git config user.email "iatrend-bot@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add editions data
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+            exit 0
+          fi
+          git commit -m "veille: édition du $edition_date"
+          git push --force-with-lease --set-upstream origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Veille IA — $edition_date" \
+            --body "Édition quotidienne générée automatiquement. À relire avant fusion."
+

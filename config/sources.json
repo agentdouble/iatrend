@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "name": "GitHub Changelog — Copilot",
+      "url": "https://github.blog/changelog/label/copilot/feed/",
+      "kind": "official_changelog",
+      "weight": 3
+    },
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "kind": "official_blog",
+      "weight": 3
+    },
+    {
+      "name": "Claude Code Releases",
+      "url": "https://github.com/anthropics/claude-code/releases.atom",
+      "kind": "official_release",
+      "weight": 3
+    },
+    {
+      "name": "OpenAI Codex Releases",
+      "url": "https://github.com/openai/codex/releases.atom",
+      "kind": "official_release",
+      "weight": 3
+    },
+    {
+      "name": "Hacker News — AI coding",
+      "url": "https://hnrss.org/newest?q=%22AI%20coding%22",
+      "kind": "community",
+      "weight": 1
+    },
+    {
+      "name": "Hacker News — agents",
+      "url": "https://hnrss.org/newest?q=%22coding%20agent%22",
+      "kind": "community",
+      "weight": 1
+    },
+    {
+      "name": "Reddit — LocalLLaMA",
+      "url": "https://www.reddit.com/r/LocalLLaMA/new/.rss",
+      "kind": "community",
+      "weight": 1
+    }
+  ]
+}
